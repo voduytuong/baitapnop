@@ -1,0 +1,55 @@
+//Phần đầu trang bán hàng: tiêu đề + bộ lọc theo hãng
+.hero{
+    padding: $pd-7 0 $pd-6;
+    .hero__title{
+        max-width: 640px;
+        text-wrap: balance;
+        @include styleText($fs-7,$fw-5,$color-ink-1);
+        letter-spacing: $ls-2;
+        line-height: 1.05;
+    }
+    .hero__text{
+        max-width: 46ch;
+        margin-top: $mg-3;
+        @include styleText($fs-3,$fw-1,$color-ink-2);
+    }
+    .hero__filter{
+        padding: $pd-4;
+        background-color: $color-white-1;
+        border: $bd-1 solid $color-gray-2;
+        border-radius: $rd-3;
+    }
+    .hero__count{
+        margin-top: $mg-2;
+        @include styleText($fs-1,$fw-2,$color-ink-2);
+        span{
+            color: $color-ink-1;
+            font-weight: $fw-4;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+}
+
+//responsive
+@include responsive("large-down"){
+    .hero{
+        padding: $pd-6 0 $pd-5;
+        .hero__title{
+            font-size: $fs-6;
+        }
+        .hero__filter{
+            margin-top: $mg-4;
+        }
+    }
+}
+@include responsive("small-down"){
+    .hero{
+        padding: $pd-5 0 $pd-4;
+        .hero__title{
+            font-size: $fs-5 + 6;
+        }
+        .hero__text{
+            font-size: $fs-2;
+        }
+    }
+}

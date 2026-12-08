@@ -1,0 +1,84 @@
+//font family
+$ff-1: "Be Vietnam Pro", sans-serif;
+
+//color
+$color-ink-1: #1f2328;   //graphite - chữ chính, nền tối
+$color-ink-2: #5b636e;   //slate - chữ phụ
+$color-ink-3: #8a929c;   //chữ mờ
+$color-gray-1: #eceef1;  //aluminum - nền trang
+$color-gray-2: #d7dbe0;  //đường viền
+$color-gray-3: #f5f6f8;  //nền ảnh sản phẩm
+$color-gray-4: #2b3036;  //viền trên nền tối
+$color-white-1: #fff;
+$color-teal-1: #0e7c6b;  //màu nhấn
+$color-teal-2: #0a6457;  //hover màu nhấn
+$color-teal-3: #ddf3ec;  //nền nhạt màu nhấn
+$color-red-1: #c8423a;
+$color-red-2: #fbe9e7;
+
+//font size
+$fs-1: 13px;
+$fs-2: 14px;
+$fs-3: 16px;
+$fs-4: 20px;
+$fs-5: 28px;
+$fs-6: 40px;
+$fs-7: 56px;
+
+//font weight
+$fw-1: 400;
+$fw-2: 500;
+$fw-3: 600;
+$fw-4: 700;
+$fw-5: 800;
+
+//line height
+$lh-1: 1.2;
+$lh-2: 1.6;
+
+//letter spacing
+$ls-1: -0.02em;
+$ls-2: -0.03em;
+
+//Padding
+$pd-1: 8px;
+$pd-2: 12px;
+$pd-3: 16px;
+$pd-4: 24px;
+$pd-5: 32px;
+$pd-6: 48px;
+$pd-7: 72px;
+
+//Margin
+$mg-1: 8px;
+$mg-2: 16px;
+$mg-3: 24px;
+$mg-4: 40px;
+$mg-5: 64px;
+
+//border radius (theo cấp: thân máy > màn hình > nút)
+$bd-1: 1px;
+$rd-1: 8px;
+$rd-2: 12px;
+$rd-3: 22px;
+$rd-4: 32px;
+
+//shadow
+$shadow-1: 0 1px 2px rgba(31, 35, 40, 0.06);
+$shadow-2: 0 24px 48px -24px rgba(31, 35, 40, 0.35);
+
+//transition
+$tr-1: 0.2s ease;
+$tr-2: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+//break points
+$breakpoints: (
+    "extra-large": 1200px,
+    "large": 992px,
+    "medium": 768px,
+    "small": 576px,
+    "extra-large-down": 1199.98px,
+    "large-down": 991.98px,
+    "medium-down": 767.98px,
+    "small-down": 575.98px,
+);

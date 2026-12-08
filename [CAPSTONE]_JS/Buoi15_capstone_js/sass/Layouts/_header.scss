@@ -1,0 +1,42 @@
+.siteHeader{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: $bd-1 solid $color-gray-2;
+    .siteHeader__inner{
+        display: flex;
+        align-items: center;
+        gap: $mg-4;
+        height: 68px;
+    }
+    .siteHeader__nav{
+        display: flex;
+        gap: $mg-3;
+        margin-right: auto;
+        a{
+            @include styleText($fs-2,$fw-2,$color-ink-2);
+            transition: $tr-1;
+            &:hover{
+                color: $color-ink-1;
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+//responsive
+@include responsive("small-down"){
+    .siteHeader{
+        .siteHeader__nav{
+            display: none;
+        }
+        .siteHeader__inner{
+            justify-content: space-between;
+        }
+        .btnCart__text{
+            display: none;
+        }
+    }
+}
