@@ -1,0 +1,171 @@
+//Giỏ hàng dạng ngăn kéo trượt từ bên phải (dựa trên modal của Bootstrap 4)
+.modal.drawer{
+    padding-right: 0 !important;
+    .modal-dialog{
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        max-width: 440px;
+        height: 100%;
+        margin: 0;
+    }
+    &.fade .modal-dialog{
+        transform: translateX(100%);
+        transition: transform $tr-2;
+    }
+    &.show .modal-dialog{
+        transform: none;
+    }
+    .modal-content{
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border: none;
+        border-radius: $rd-3 0 0 $rd-3;
+        background-color: $color-white-1;
+    }
+}
+
+.cartPhone{
+    .cartPhone__header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $pd-4 $pd-4 $pd-3;
+        border-bottom: $bd-1 solid $color-gray-2;
+    }
+    .modal-title{
+        @include styleText($fs-4 + 2,$fw-4,$color-ink-1);
+    }
+    .close{
+        float: none;
+        width: 36px;
+        height: 36px;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background-color: transparent;
+        border-radius: $rd-1;
+        opacity: 1;
+        text-shadow: none;
+        @include styleText($fs-4 + 4,$fw-1,$color-ink-2);
+        line-height: 1;
+        transition: $tr-1;
+        &:hover{
+            background-color: $color-gray-3;
+            color: $color-ink-1;
+        }
+        &:focus-visible{
+            @include focusRing($color-teal-3);
+        }
+    }
+    .cartPhone__body{
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: $pd-1 $pd-4;
+    }
+    .cartPhone__table{
+        width: 100%;
+        td{
+            padding: $pd-3 0;
+            border-bottom: $bd-1 solid $color-gray-2;
+            vertical-align: middle;
+        }
+        tr:last-child td{
+            border-bottom: none;
+        }
+        .cartPhone__thumb{
+            width: 72px;
+            padding-right: $pd-2;
+            img{
+                display: block;
+                width: 60px;
+                height: 60px;
+                padding: $pd-1 - 2;
+                object-fit: contain;
+                border-radius: $rd-2;
+                background-color: $color-gray-3;
+                mix-blend-mode: multiply;
+            }
+        }
+        .cartPhone__name{
+            @include styleText($fs-2,$fw-3,$color-ink-1);
+            line-height: $lh-1;
+        }
+        .cartPhone__price{
+            margin-top: 2px;
+            @include styleText($fs-1,$fw-1,$color-ink-2);
+        }
+        .cartPhone__stepper{
+            display: flex;
+            align-items: center;
+            gap: $mg-1 - 2;
+            margin-top: $mg-1;
+        }
+        .cartPhone__quantity{
+            min-width: 24px;
+            text-align: center;
+            @include styleText($fs-2,$fw-4,$color-ink-1);
+            font-variant-numeric: tabular-nums;
+        }
+        .cartPhone__total{
+            text-align: right;
+            white-space: nowrap;
+            p{
+                margin-bottom: $mg-1 - 4;
+                @include styleText($fs-2,$fw-4,$color-ink-1);
+                font-variant-numeric: tabular-nums;
+            }
+        }
+        //Giỏ hàng trống
+        .cartPhone__empty{
+            padding: $pd-6 0;
+            border: none;
+            text-align: center;
+            p{
+                @include styleText($fs-3,$fw-3,$color-ink-1);
+            }
+            span{
+                @include styleText($fs-2,$fw-1,$color-ink-2);
+            }
+        }
+    }
+    .cartPhone__footer{
+        padding: $pd-4;
+        border-top: $bd-1 solid $color-gray-2;
+        background-color: $color-gray-3;
+        border-radius: 0 0 0 $rd-3;
+    }
+    .cartPhone__sum{
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: $mg-2;
+        @include styleText($fs-2,$fw-2,$color-ink-2);
+        span{
+            @include styleText($fs-5,$fw-5,$color-ink-1);
+            letter-spacing: $ls-1;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+    .btnPrimary{
+        width: 100%;
+        height: 50px;
+        font-size: $fs-3;
+    }
+}
+
+//responsive
+@include responsive("small-down"){
+    .modal.drawer{
+        .modal-content{
+            border-radius: 0;
+        }
+    }
+    .cartPhone{
+        .cartPhone__footer{
+            border-radius: 0;
+        }
+    }
+}

@@ -1,0 +1,104 @@
+//Nút chính
+.btnPrimary{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $mg-1;
+    @include styleButton($color-teal-1,$pd-1 + 2,$pd-3 + 2,$bd-1 solid $color-teal-1,$rd-2,0);
+    @include styleText($fs-2,$fw-3,$color-white-1);
+    white-space: nowrap;
+    transition: $tr-1;
+    &:hover{
+        @include styleButtonHover($color-teal-2,$color-teal-2,$color-white-1);
+        text-decoration: none;
+    }
+    &:focus-visible{
+        @include focusRing($color-teal-3);
+    }
+}
+
+//Nút viền
+.btnGhost{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $mg-1;
+    @include styleButton($color-white-1,$pd-1 + 2,$pd-3 + 2,$bd-1 solid $color-gray-2,$rd-2,0);
+    @include styleText($fs-2,$fw-3,$color-ink-1);
+    white-space: nowrap;
+    transition: $tr-1;
+    &:hover{
+        @include styleButtonHover($color-gray-3,$color-ink-3,$color-ink-1);
+        text-decoration: none;
+    }
+    &:focus-visible{
+        @include focusRing($color-teal-3);
+    }
+}
+
+//Nút xóa (dạng chữ)
+.btnDanger{
+    @include styleButton(transparent,$pd-1 - 2,$pd-2,$bd-1 solid transparent,$rd-1,0);
+    @include styleText($fs-1,$fw-3,$color-red-1);
+    transition: $tr-1;
+    &:hover{
+        @include styleButtonHover($color-red-2,$color-red-2,$color-red-1);
+    }
+    &:focus-visible{
+        @include focusRing($color-red-2);
+    }
+}
+
+//Nút giỏ hàng trên header
+.btnCart{
+    display: inline-flex;
+    align-items: center;
+    gap: $mg-1 + 2;
+    @include styleButton($color-ink-1,$pd-1,$pd-1 + 2,none,$rd-2,0);
+    @include styleText($fs-2,$fw-3,$color-white-1);
+    padding-left: $pd-3;
+    transition: $tr-1;
+    &:hover{
+        background: $color-gray-4;
+    }
+    &:focus-visible{
+        @include focusRing($color-teal-3);
+    }
+    .btnCart__count{
+        min-width: 26px;
+        height: 26px;
+        padding: 0 $pd-1 - 1;
+        border-radius: $rd-1;
+        line-height: 26px;
+        text-align: center;
+        background-color: $color-teal-1;
+        @include styleText($fs-1,$fw-4,$color-white-1);
+        font-variant-numeric: tabular-nums;
+    }
+    //Số lượng nảy lên khi vừa thêm sản phẩm
+    .is-bump{
+        animation: cartBump 0.4s ease;
+    }
+}
+
+@keyframes cartBump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+//Nút tăng giảm số lượng trong giỏ hàng
+.btnStep{
+    width: 30px;
+    height: 30px;
+    @include styleButton($color-white-1,0,0,$bd-1 solid $color-gray-2,$rd-1,0);
+    @include styleText($fs-3,$fw-3,$color-ink-1);
+    line-height: 1;
+    transition: $tr-1;
+    &:hover{
+        @include styleButtonHover($color-ink-1,$color-ink-1,$color-white-1);
+    }
+    &:focus-visible{
+        @include focusRing($color-teal-3);
+    }
+}

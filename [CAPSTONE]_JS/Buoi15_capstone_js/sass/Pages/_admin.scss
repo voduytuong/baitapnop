@@ -1,0 +1,273 @@
+//Bố cục trang quản trị: thanh bên + nội dung
+.adminLayout{
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    min-height: 100vh;
+}
+
+.adminSide{
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: $pd-4 $pd-3;
+    background-color: $color-ink-1;
+    .brand{
+        padding: 0 $pd-1;
+    }
+    .adminSide__role{
+        margin: $mg-1 0 $mg-4;
+        padding: 0 $pd-1;
+        @include styleText($fs-1,$fw-2,$color-ink-3);
+    }
+    .adminSide__nav{
+        display: flex;
+        flex-direction: column;
+        gap: $mg-1 - 4;
+    }
+    .adminSide__link{
+        display: flex;
+        align-items: center;
+        gap: $mg-2 - 4;
+        padding: $pd-1 + 2 $pd-2;
+        border-radius: $rd-2;
+        @include styleText($fs-2,$fw-2,$color-ink-3);
+        transition: $tr-1;
+        i{
+            width: 18px;
+            text-align: center;
+        }
+        &:hover{
+            background-color: $color-gray-4;
+            color: $color-white-1;
+            text-decoration: none;
+        }
+        &.active{
+            background-color: $color-gray-4;
+            color: $color-white-1;
+            box-shadow: inset 3px 0 0 $color-teal-1;
+        }
+    }
+    .adminSide__note{
+        margin-top: auto;
+        padding: 0 $pd-1;
+        @include styleText($fs-1,$fw-1,$color-ink-3);
+    }
+}
+
+.adminMain{
+    min-width: 0;
+    padding: $pd-5 $pd-6 $pd-6;
+}
+
+.adminHead{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $mg-3;
+    margin-bottom: $mg-3;
+    .adminHead__title{
+        @include styleText($fs-6,$fw-5,$color-ink-1);
+        letter-spacing: $ls-2;
+    }
+    .adminHead__sub{
+        margin-top: $mg-1 - 2;
+        @include styleText($fs-2,$fw-1,$color-ink-2);
+        span{
+            color: $color-ink-1;
+            font-weight: $fw-4;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+}
+
+.adminToolbar{
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: $mg-2 - 4;
+    margin-bottom: $mg-2;
+}
+
+.adminPanel{
+    background-color: $color-white-1;
+    border: $bd-1 solid $color-gray-2;
+    border-radius: $rd-3;
+    box-shadow: $shadow-1;
+}
+
+.adminTable{
+    width: 100%;
+    border-collapse: collapse;
+    th{
+        padding: $pd-2 $pd-3;
+        border-bottom: $bd-1 solid $color-gray-2;
+        @include styleText($fs-1,$fw-3,$color-ink-2);
+        white-space: nowrap;
+        text-align: left;
+        &.adminTable__right{
+            text-align: right;
+        }
+    }
+    td{
+        padding: $pd-2 $pd-3;
+        border-bottom: $bd-1 solid $color-gray-2;
+        vertical-align: middle;
+    }
+    tbody tr:last-child td{
+        border-bottom: none;
+    }
+    tbody tr{
+        transition: background-color $tr-1;
+        &:hover{
+            background-color: $color-gray-3;
+        }
+    }
+    .adminTable__index{
+        width: 48px;
+        @include styleText($fs-1,$fw-2,$color-ink-3);
+        font-variant-numeric: tabular-nums;
+    }
+    .adminTable__product{
+        display: flex;
+        align-items: center;
+        gap: $mg-2 - 4;
+        min-width: 260px;
+        img{
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            padding: $pd-1 - 4;
+            object-fit: contain;
+            border-radius: $rd-2;
+            background-color: $color-gray-3;
+            mix-blend-mode: multiply;
+        }
+    }
+    .adminTable__name{
+        @include styleText($fs-2,$fw-3,$color-ink-1);
+        line-height: $lh-1;
+    }
+    .adminTable__desc{
+        margin-top: 2px;
+        @include styleText($fs-1,$fw-1,$color-ink-2);
+        line-height: $lh-1 + 0.2;
+    }
+    .adminTable__muted{
+        @include styleText($fs-1,$fw-1,$color-ink-2);
+        white-space: nowrap;
+    }
+    .adminTable__price{
+        @include styleText($fs-2,$fw-4,$color-ink-1);
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+    }
+    .adminTable__actions{
+        text-align: right;
+        white-space: nowrap;
+        .btnGhost{
+            padding: $pd-1 - 2 $pd-2;
+            font-size: $fs-1;
+        }
+    }
+    .adminTable__empty{
+        padding: $pd-6 $pd-3;
+        text-align: center;
+        @include styleText($fs-2,$fw-2,$color-ink-2);
+    }
+}
+
+//Modal thêm / sửa sản phẩm
+.adminModal{
+    .modal-dialog{
+        max-width: 640px;
+    }
+    .modal-content{
+        border: none;
+        border-radius: $rd-3;
+        box-shadow: $shadow-2;
+    }
+    .modal-header{
+        align-items: center;
+        padding: $pd-4 $pd-4 $pd-3;
+        border-bottom: $bd-1 solid $color-gray-2;
+    }
+    .modal-title{
+        @include styleText($fs-4 + 2,$fw-4,$color-ink-1);
+    }
+    .close{
+        width: 36px;
+        height: 36px;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background-color: transparent;
+        border-radius: $rd-1;
+        opacity: 1;
+        text-shadow: none;
+        @include styleText($fs-4 + 4,$fw-1,$color-ink-2);
+        line-height: 1;
+        &:hover{
+            background-color: $color-gray-3;
+            color: $color-ink-1;
+        }
+    }
+    .modal-body{
+        padding: $pd-4;
+    }
+    .form-group{
+        margin-bottom: $mg-2 + 2;
+    }
+    .modal-footer{
+        padding: $pd-3 $pd-4;
+        border-top: $bd-1 solid $color-gray-2;
+        background-color: $color-gray-3;
+        border-radius: 0 0 $rd-3 $rd-3;
+    }
+}
+
+//responsive
+@include responsive("large-down"){
+    .adminLayout{
+        grid-template-columns: 1fr;
+    }
+    .adminSide{
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: $mg-3;
+        height: auto;
+        padding: $pd-2 $pd-3;
+        .adminSide__role,
+        .adminSide__note{
+            display: none;
+        }
+        .adminSide__nav{
+            flex-direction: row;
+            margin-left: auto;
+        }
+    }
+    .adminMain{
+        padding: $pd-4 $pd-3 $pd-5;
+    }
+}
+@include responsive("small-down"){
+    .adminSide{
+        .adminSide__link{
+            span{
+                display: none;
+            }
+        }
+    }
+    .adminHead{
+        flex-direction: column;
+        align-items: stretch;
+        .adminHead__title{
+            font-size: $fs-5 + 4;
+        }
+    }
+    .adminToolbar{
+        grid-template-columns: 1fr;
+    }
+}

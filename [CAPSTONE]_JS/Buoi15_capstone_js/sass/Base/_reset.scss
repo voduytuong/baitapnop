@@ -1,0 +1,49 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    font-family: $ff-1;
+    @include styleText($fs-2,$fw-1,$color-ink-1);
+    line-height: $lh-2;
+    background-color: $color-gray-1;
+    -webkit-font-smoothing: antialiased;
+}
+//Bỏ margin mặc định của Bootstrap reboot
+h1,h2,h3,h4,h5,p,ul,dl,dd{
+    margin: 0;
+}
+h1,h2,h3,h4,h5{
+    font-family: $ff-1;
+    line-height: $lh-1;
+    letter-spacing: $ls-1;
+    color: $color-ink-1;
+}
+a{
+    color: $color-teal-1;
+    text-decoration: none;
+    &:hover{
+        color: $color-teal-2;
+        text-decoration: none;
+    }
+}
+button{
+    font-family: $ff-1;
+    cursor: pointer;
+}
+img{
+    max-width: 100%;
+}
+
+.section{
+    padding: $pd-6 0 $pd-7;
+}
+
+//Giảm chuyển động theo cài đặt hệ thống
+@media (prefers-reduced-motion: reduce){
+    *{
+        transition: none !important;
+        animation: none !important;
+    }
+}

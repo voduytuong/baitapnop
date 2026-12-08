@@ -1,0 +1,39 @@
+.siteFooter{
+    padding: $pd-6 0 $pd-5;
+    background-color: $color-ink-1;
+    color: $color-ink-3;
+    .siteFooter__text{
+        max-width: 36ch;
+        margin-top: $mg-2;
+        @include styleText($fs-2,$fw-1,$color-ink-3);
+    }
+    .siteFooter__links{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: $mg-1 $mg-3;
+        list-style: none;
+        a{
+            @include styleText($fs-2,$fw-2,$color-white-1);
+            &:hover{
+                color: $color-teal-3;
+            }
+        }
+    }
+    .siteFooter__bottom{
+        margin-top: $mg-4;
+        padding-top: $pd-4;
+        border-top: $bd-1 solid $color-gray-4;
+        @include styleText($fs-1,$fw-1,$color-ink-3);
+    }
+}
+
+//responsive
+@include responsive("medium-down"){
+    .siteFooter{
+        .siteFooter__links{
+            justify-content: flex-start;
+            margin-top: $mg-3;
+        }
+    }
+}

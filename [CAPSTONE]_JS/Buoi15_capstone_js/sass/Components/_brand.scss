@@ -1,0 +1,40 @@
+//Logo: biểu tượng chiếc điện thoại thu nhỏ + chữ CyberPhone
+.brand{
+    display: inline-flex;
+    align-items: center;
+    gap: $mg-1 + 2;
+    @include styleText($fs-4,$fw-5,$color-ink-1);
+    letter-spacing: $ls-2;
+    &:hover{
+        color: $color-ink-1;
+        text-decoration: none;
+    }
+    .brand__mark{
+        position: relative;
+        width: 22px;
+        height: 32px;
+        border-radius: $rd-1 - 1;
+        background-color: $color-ink-1;
+        &::after{
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            width: 8px;
+            height: 3px;
+            margin-left: -4px;
+            border-radius: 2px;
+            background-color: $color-teal-3;
+        }
+    }
+    //Logo trên nền tối
+    &.brand--light{
+        color: $color-white-1;
+        .brand__mark{
+            background-color: $color-white-1;
+            &::after{
+                background-color: $color-teal-1;
+            }
+        }
+    }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capstone</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+      integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w=="
+      crossorigin="anonymous"
+    />
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <div class="homePage">
+      <!-- BEGIN HEADER -->
+      <header class="homePage__header">
+        <span class="brand"><span class="brand__mark"></span>CyberPhone</span>
+        <span class="homePage__note">Bài tập Capstone JS</span>
+      </header>
+      <!-- END HEADER -->
+
+      <main class="homeMain">
+        <!-- BEGIN NỘI DUNG + LỰA CHỌN -->
+        <div class="homeMain__content">
+          <h1 class="homeMain__title">Chọn trang để bắt đầu</h1>
+          <p class="homeMain__text">
+            Hai trang dùng chung một kho sản phẩm trên MockAPI. Khách hàng mua
+            sắm ở trang bán hàng, nhân viên cập nhật sản phẩm ở trang quản trị.
+          </p>
+
+          <nav class="homeChoice">
+            <a class="homeChoice__item" href="./user/index.html">
+              <span class="homeChoice__icon"><i class="fa fa-store"></i></span>
+              <span class="homeChoice__body">
+                <span class="homeChoice__name">Trang bán hàng</span>
+                <span class="homeChoice__desc"
+                  >Xem điện thoại, lọc theo hãng, thêm vào giỏ và thanh
+                  toán</span
+                >
+              </span>
+              <i class="fa fa-chevron-right homeChoice__arrow"></i>
+            </a>
+            <a class="homeChoice__item" href="./admin/index.html">
+              <span class="homeChoice__icon homeChoice__icon--dark"
+                ><i class="fa fa-table"></i
+              ></span>
+              <span class="homeChoice__body">
+                <span class="homeChoice__name">Trang quản trị</span>
+                <span class="homeChoice__desc"
+                  >Thêm, sửa, xóa, tìm kiếm và sắp xếp sản phẩm</span
+                >
+              </span>
+              <i class="fa fa-chevron-right homeChoice__arrow"></i>
+            </a>
+          </nav>
+        </div>
+        <!-- END NỘI DUNG + LỰA CHỌN -->
+
+        <!-- BEGIN HÌNH MINH HỌA: điện thoại đang mở trang bán hàng -->
+        <div class="homeMain__visual" aria-hidden="true">
+          <div class="mockPhone">
+            <span class="mockPhone__speaker"></span>
+            <div class="mockPhone__screen">
+              <div class="mockPhone__bar">
+                <span class="mockPhone__brand">
+                  <span class="brand__mark"></span>CyberPhone
+                </span>
+                <span class="mockPhone__cart">2</span>
+              </div>
+              <p class="mockPhone__title">Tìm chiếc điện thoại hợp với bạn</p>
+              <div class="mockPhone__chips">
+                <span class="mockPhone__chip mockPhone__chip--active"
+                  >Tất cả</span
+                >
+                <span class="mockPhone__chip">iPhone</span>
+                <span class="mockPhone__chip">Samsung</span>
+              </div>
+              <div class="mockPhone__grid">
+                <div class="mockTile">
+                  <span class="mockTile__well"><span></span></span>
+                  <span class="mockTile__name">iphoneX</span>
+                  <span class="mockTile__price">$1,000</span>
+                </div>
+                <div class="mockTile">
+                  <span class="mockTile__well"><span></span></span>
+                  <span class="mockTile__name">Galaxy M51</span>
+                  <span class="mockTile__price">$3,500</span>
+                </div>
+                <div class="mockTile">
+                  <span class="mockTile__well"><span></span></span>
+                  <span class="mockTile__name">Galaxy M22</span>
+                  <span class="mockTile__price">$45,000</span>
+                </div>
+                <div class="mockTile">
+                  <span class="mockTile__well"><span></span></span>
+                  <span class="mockTile__name">Iphone 11</span>
+                  <span class="mockTile__price">$1,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khung nhỏ gợi ý trang quản trị -->
+          <div class="mockAdmin">
+            <p class="mockAdmin__title">Sản phẩm <span>4</span></p>
+            <div class="mockAdmin__row">
+              <span>Galaxy M22</span><b>$45,000</b>
+            </div>
+            <div class="mockAdmin__row">
+              <span>Galaxy M51</span><b>$3,500</b>
+            </div>
+            <div class="mockAdmin__row">
+              <span>iphoneX</span><b>$1,000</b>
+            </div>
+          </div>
+        </div>
+        <!-- END HÌNH MINH HỌA -->
+      </main>
+    </div>
+  </body>
+</html>

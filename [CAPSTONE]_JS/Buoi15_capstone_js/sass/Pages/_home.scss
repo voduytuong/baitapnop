@@ -1,0 +1,332 @@
+//Trang index tổng: chọn trang bán hàng hoặc trang quản trị
+.homePage{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $pd-5;
+    .homePage__header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 88px;
+    }
+    .homePage__note{
+        @include styleText($fs-1,$fw-2,$color-ink-2);
+    }
+}
+
+.homeMain{
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    align-items: center;
+    gap: $mg-5 + 16;
+    flex-grow: 1;
+    padding: $pd-5 0 $pd-7;
+    .homeMain__title{
+        @include styleText($fs-7,$fw-5,$color-ink-1);
+        letter-spacing: $ls-2;
+    }
+    .homeMain__text{
+        max-width: 48ch;
+        margin-top: $mg-2 + 4;
+        @include styleText($fs-3 + 1,$fw-1,$color-ink-2);
+    }
+    .homeMain__visual{
+        position: relative;
+        display: flex;
+        justify-content: center;
+        animation: homeRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@keyframes homeRise {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: none; }
+}
+
+//Danh sách 2 lựa chọn
+.homeChoice{
+    margin-top: $mg-4;
+    max-width: 560px;
+    background-color: $color-white-1;
+    border: $bd-1 solid $color-gray-2;
+    border-radius: $rd-3;
+    box-shadow: $shadow-1;
+    .homeChoice__item{
+        display: flex;
+        align-items: center;
+        gap: $mg-2 + 2;
+        padding: $pd-4 - 2 $pd-4;
+        transition: background-color $tr-1;
+        & + .homeChoice__item{
+            border-top: $bd-1 solid $color-gray-2;
+        }
+        &:first-child{
+            border-radius: $rd-3 $rd-3 0 0;
+        }
+        &:last-child{
+            border-radius: 0 0 $rd-3 $rd-3;
+        }
+        &:hover{
+            background-color: $color-gray-3;
+            .homeChoice__arrow{
+                color: $color-teal-1;
+                transform: translateX(4px);
+            }
+        }
+        &:focus-visible{
+            outline: none;
+            box-shadow: inset 0 0 0 3px $color-teal-3;
+        }
+    }
+    .homeChoice__icon{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 48px;
+        height: 48px;
+        border-radius: $rd-2;
+        background-color: $color-teal-3;
+        @include styleText($fs-4 - 2,$fw-1,$color-teal-1);
+        &.homeChoice__icon--dark{
+            background-color: $color-ink-1;
+            color: $color-white-1;
+        }
+    }
+    .homeChoice__body{
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+    .homeChoice__name{
+        @include styleText($fs-3 + 1,$fw-4,$color-ink-1);
+    }
+    .homeChoice__desc{
+        @include styleText($fs-2,$fw-1,$color-ink-2);
+    }
+    .homeChoice__arrow{
+        font-size: $fs-2;
+        color: $color-ink-3;
+        transition: $tr-1;
+    }
+}
+
+//Điện thoại mô phỏng trang bán hàng
+.mockPhone{
+    position: relative;
+    width: 320px;
+    height: 640px;
+    padding: 12px;
+    border-radius: 52px;
+    background-color: $color-ink-1;
+    box-shadow: $shadow-2;
+    .mockPhone__speaker{
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        z-index: 1;
+        width: 84px;
+        height: 22px;
+        margin-left: -42px;
+        border-radius: 11px;
+        background-color: $color-ink-1;
+    }
+    .mockPhone__screen{
+        height: 100%;
+        overflow: hidden;
+        padding: 52px $pd-3 0;
+        border-radius: 40px;
+        background-color: $color-gray-1;
+    }
+    .mockPhone__bar{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $mg-2 + 2;
+    }
+    .mockPhone__brand{
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        @include styleText($fs-1,$fw-5,$color-ink-1);
+        letter-spacing: $ls-1;
+        .brand__mark{
+            position: relative;
+            width: 11px;
+            height: 16px;
+            border-radius: 4px;
+            background-color: $color-ink-1;
+            &::after{
+                content: "";
+                position: absolute;
+                top: 2px;
+                left: 50%;
+                width: 4px;
+                height: 2px;
+                margin-left: -2px;
+                border-radius: 1px;
+                background-color: $color-teal-3;
+            }
+        }
+    }
+    .mockPhone__cart{
+        min-width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background-color: $color-teal-1;
+        text-align: center;
+        @include styleText(11px,$fw-4,$color-white-1);
+        line-height: 22px;
+    }
+    .mockPhone__title{
+        max-width: 220px;
+        @include styleText($fs-3 + 2,$fw-5,$color-ink-1);
+        letter-spacing: $ls-2;
+        line-height: $lh-1;
+    }
+    .mockPhone__chips{
+        display: flex;
+        gap: 6px;
+        margin: $mg-2 0;
+    }
+    .mockPhone__chip{
+        padding: 3px 10px;
+        border: $bd-1 solid $color-gray-2;
+        border-radius: 7px;
+        background-color: $color-white-1;
+        @include styleText(11px,$fw-3,$color-ink-2);
+        &.mockPhone__chip--active{
+            border-color: $color-ink-1;
+            background-color: $color-ink-1;
+            color: $color-white-1;
+        }
+    }
+    .mockPhone__grid{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+}
+
+.mockTile{
+    display: flex;
+    flex-direction: column;
+    padding: 6px 6px 10px;
+    border: $bd-1 solid $color-gray-2;
+    border-radius: 16px;
+    background-color: $color-white-1;
+    .mockTile__well{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 92px;
+        margin-bottom: $mg-1;
+        border-radius: 11px;
+        background-color: $color-gray-3;
+        //hình điện thoại thu nhỏ
+        span{
+            width: 30px;
+            height: 58px;
+            border: 3px solid $color-ink-1;
+            border-radius: 8px;
+            background-color: $color-teal-3;
+        }
+    }
+    .mockTile__name{
+        padding: 0 4px;
+        @include styleText(11px,$fw-4,$color-ink-1);
+        line-height: $lh-1;
+    }
+    .mockTile__price{
+        padding: 0 4px;
+        @include styleText(11px,$fw-2,$color-teal-1);
+    }
+}
+
+//Khung nhỏ gợi ý trang quản trị
+.mockAdmin{
+    position: absolute;
+    bottom: 64px;
+    left: -36px;
+    width: 220px;
+    padding: $pd-3 - 2 $pd-3;
+    border-radius: $rd-3 - 6;
+    background-color: $color-ink-1;
+    box-shadow: $shadow-2;
+    .mockAdmin__title{
+        margin-bottom: $mg-1;
+        @include styleText($fs-1,$fw-4,$color-white-1);
+        span{
+            margin-left: 4px;
+            padding: 0 6px;
+            border-radius: 5px;
+            background-color: $color-gray-4;
+            @include styleText(11px,$fw-3,$color-ink-3);
+        }
+    }
+    .mockAdmin__row{
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-top: $bd-1 solid $color-gray-4;
+        @include styleText(12px,$fw-1,$color-ink-3);
+        b{
+            font-weight: $fw-4;
+            color: $color-white-1;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+}
+
+//responsive
+@include responsive("large-down"){
+    .homeMain{
+        grid-template-columns: 1fr;
+        gap: $mg-4;
+        padding-top: $pd-3;
+        .homeMain__visual{
+            order: -1;
+            transform: none;
+        }
+    }
+    .mockPhone{
+        width: 280px;
+        height: 380px;
+        border-radius: 46px 46px 0 0;
+        padding-bottom: 0;
+        .mockPhone__screen{
+            border-radius: 34px 34px 0 0;
+        }
+    }
+    .mockAdmin{
+        display: none;
+    }
+}
+@include responsive("small-down"){
+    .homePage{
+        padding: 0 $pd-4 - 4;
+        .homePage__header{
+            height: 72px;
+        }
+    }
+    .homeMain{
+        align-content: start;
+        .homeMain__title{
+            font-size: $fs-5 + 6;
+        }
+        .homeMain__text{
+            font-size: $fs-2 + 1;
+        }
+        .homeMain__visual{
+            display: none;
+        }
+    }
+    .homeChoice{
+        margin-top: $mg-3;
+        .homeChoice__item{
+            padding: $pd-3;
+        }
+    }
+}

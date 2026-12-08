@@ -1,0 +1,23 @@
+.products{
+    .products__item{
+        margin-bottom: $mg-3 + 6;
+    }
+    //Thông báo đang tải / lỗi / không có sản phẩm
+    .products__message{
+        width: 100%;
+        padding: $pd-6 $pd-4;
+        border: $bd-1 dashed $color-gray-2;
+        border-radius: $rd-3;
+        text-align: center;
+        @include styleText($fs-3,$fw-2,$color-ink-2);
+    }
+}
+
+//responsive
+@include responsive("small-down"){
+    .products{
+        .products__item{
+            margin-bottom: $mg-3;
+        }
+    }
+}
